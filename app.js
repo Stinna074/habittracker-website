@@ -9,6 +9,12 @@ function saveHabits() {
 
 function render() {
   habitList.innerHTML = '';
+
+  if (habits.length === 0) {
+    habitList.innerHTML = '<p style="color:#a0aec0;text-align:center;padding:24px 0;">No habits yet — add one above!</p>';
+    return;
+  }
+
   habits.forEach((habit, index) => {
     const li = document.createElement('li');
     li.className = 'habit-item' + (habit.done ? ' done' : '');
